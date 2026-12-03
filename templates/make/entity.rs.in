@@ -1,0 +1,15 @@
+//! {{title}} entity definition.
+use realm::prelude as game;
+
+/// Marks a {{title}} entity in the world.
+pub struct {{type}};
+
+impl game::Spawn for {{type}} {
+    fn spawn(game: &mut game::Game) -> game::Entity {
+        game.world
+            .spawn()
+            .with(Self)
+            .with(game::Position::default())
+            .id()
+    }
+}

@@ -1,0 +1,15 @@
+//! {{title}} world setup.
+use realm::prelude as game;
+
+/// Starting landmark for {{title}}.
+pub struct {{type}};
+
+impl {{type}} {
+    /// Populates the world when passed to `GameServer::setup`.
+    pub fn populate(game: &mut game::Game) {
+        game.world
+            .spawn()
+            .with(Self)
+            .with(game::Position::default());
+    }
+}

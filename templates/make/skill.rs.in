@@ -1,0 +1,9 @@
+//! {{title}} skill definition.
+use realm::prelude as game;
+
+/// Tracks {{title}} experience and levels.
+pub struct {{type}};
+
+impl game::Skill for {{type}} {
+    const NAME: &'static str = "{{module}}";
+}

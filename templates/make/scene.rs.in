@@ -1,0 +1,56 @@
+//! {{title}} client scene.
+use realm::{prelude as game, render};
+
+/// Click-to-move view of the server's replicated entities.
+#[derive(Default)]
+pub struct {{type}} {
+    camera: render::Camera2d,
+    message: std::string::String,
+}
+
+impl game::ClientView for {{type}} {
+    fn update(
+        &mut self,
+        connection: &game::GameConnection,
+        input: &render::Input,
+        _: std::time::Duration,
+        events: &[game::ClientEvent],
+    ) {
+        for event in events {
+            if let game::ClientEvent::Error(message) = event {
+                self.message.clone_from(message);
+            }
+        }
+        if input.mouse_pressed(render::MouseButton::Left)
+            && let Some(point) = input.mouse_world(&self.camera)
+            && let Err(error) = connection.action("player.move", game::Position(point.to_array()))
+        {
+            self.message = error.to_string();
+        }
+    }
+
+    fn draw(&mut self, connection: &game::GameConnection, frame: &mut render::Frame) {
+        let [width, height] = frame.size();
+        self.camera = render::Camera2d::default();
+        self.camera.set_zoom(20.0);
+        self.camera
+            .pan([-(width as f32) / 40.0, -(height as f32) / 40.0]);
+        frame.set_camera(&self.camera);
+        frame.clear([0.04, 0.09, 0.12, 1.0]);
+        for (&entity, state) in connection.entities() {
+            let position = connection.position(entity).unwrap_or(state.position);
+            let color = if state.player == Some(connection.player()) {
+                [0.4, 0.9, 0.7, 1.0]
+            } else {
+                [0.9, 0.7, 0.4, 1.0]
+            };
+            frame.circle(position.0, 0.4, color);
+        }
+        let message = if self.message.is_empty() {
+            "Click to move"
+        } else {
+            &self.message
+        };
+        frame.hud().text([12.0, 12.0], 2.0, [1.0; 4], message);
+    }
+}

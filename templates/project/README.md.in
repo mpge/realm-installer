@@ -1,0 +1,3 @@
+# {{project}}
+
+Run `cargo run --bin server -- migrate` and `cargo run --bin server -- player:create <email>` from this directory, then start the HTTP and game servers with `realm serve`. In a second terminal, POST JSON containing your `email` and `password` to `http://127.0.0.1:8000/realm/token`, set `REALM_TOKEN` to the returned `token`, and run `realm play`. Set `REALM_URL` to override the client's default `ws://127.0.0.1:7777`. Run the headless gameplay test with `realm test`.

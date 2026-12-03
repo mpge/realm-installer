@@ -1,0 +1,11 @@
+//! {{title}} item definition.
+use realm::prelude as game;
+
+/// Inventory item registered under its Rust type.
+pub struct {{type}};
+
+impl game::Item for {{type}} {
+    fn definition() -> game::ItemDefinition {
+        game::ItemDefinition::new("{{title}}")
+    }
+}

@@ -1,0 +1,33 @@
+[package]
+name = "{{project}}"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "A multiplayer game built with Realm"
+license = "MIT"
+publish = false
+default-run = "server"
+
+[lib]
+name = "app"
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+required-features = ["server"]
+
+[[bin]]
+name = "client"
+path = "src/bin/client.rs"
+required-features = ["client"]
+
+[features]
+default = ["server"]
+server = ["realm/server", "dep:laravel-rust", "dep:serde"]
+client = ["realm/client"]
+testing = ["realm/testing"]
+
+[dependencies]
+realm = { package = "realm-engine", git = "https://github.com/mpge/realm", default-features = false }
+laravel-rust = { version = "0.1.5", default-features = false, features = ["database-sqlite"], optional = true }
+serde = { version = "1", features = ["derive"], optional = true }

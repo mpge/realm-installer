@@ -1,0 +1,13 @@
+//! {{title}} action handlers.
+use realm::prelude as game;
+
+/// Handles actions for {{title}}.
+pub struct {{type}};
+
+impl {{type}} {
+    /// Stops the sender at their current position.
+    pub fn stop(ctx: &mut game::ActionContext<'_>, (): ()) -> game::ActionResult {
+        ctx.game.world.remove::<game::MoveTarget>(ctx.entity);
+        game::ActionResult::Ok(())
+    }
+}
